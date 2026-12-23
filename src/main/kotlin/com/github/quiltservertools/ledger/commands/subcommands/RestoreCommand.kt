@@ -8,12 +8,11 @@ import com.github.quiltservertools.ledger.commands.ReplayReport
 import com.github.quiltservertools.ledger.commands.arguments.SearchParamArgument
 import com.github.quiltservertools.ledger.utility.Context
 import com.github.quiltservertools.ledger.utility.LiteralNode
-import me.lucko.fabric.api.permissions.v0.Permissions
 import net.minecraft.commands.Commands
 
 object RestoreCommand : BuildableCommand {
     override fun build(): LiteralNode = Commands.literal("restore")
-        .requires(Permissions.require("ledger.commands.rollback", CommandConsts.PERMISSION_LEVEL))
+        .requires(CommandConsts.requirePermission("ledger.commands.rollback"))
         .then(
             SearchParamArgument.argument("params")
                 .executes { restore(it, SearchParamArgument.get(it, "params")) },
